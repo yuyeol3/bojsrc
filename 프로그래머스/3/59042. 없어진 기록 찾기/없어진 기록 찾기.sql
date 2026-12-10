@@ -1,6 +1,7 @@
--- 코드를 입력하세요
-SELECT AO.ANIMAL_ID, AO.NAME
-FROM ANIMAL_OUTS AO
-LEFT JOIN ANIMAL_INS AI
-    ON AO.ANIMAL_ID = AI.ANIMAL_ID
-WHERE AI.ANIMAL_ID IS NULL;
+select ao.animal_id, ao.name
+from animal_outs ao
+left join animal_ins ai
+    on ao.animal_id = ai.animal_id
+where ai.animal_id is null
+order by ao.animal_id asc
+;
