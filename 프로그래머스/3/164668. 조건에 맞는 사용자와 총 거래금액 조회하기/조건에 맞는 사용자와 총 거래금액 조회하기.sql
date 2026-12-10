@@ -1,8 +1,8 @@
--- 코드를 입력하세요
-SELECT USER_ID, NICKNAME, SUM(PRICE) AS TOTAL_SALES
-FROM USED_GOODS_USER UU
-JOIN USED_GOODS_BOARD UB ON UU.USER_ID = UB.WRITER_ID
-WHERE STATUS = 'DONE'
-GROUP BY USER_ID, NICKNAME
-HAVING SUM(PRICE) >= 700000
-ORDER BY SUM(PRICE) ASC;
+select ugu.user_id, ugu.nickname, sum(ugb.price) as total_sales
+from USED_GOODS_USER ugu
+join USED_GOODS_BOARD ugb
+    on ugb.writer_id = ugu.user_id
+where status = 'DONE'
+group by ugu.user_id, ugu.nickname
+having sum(ugb.price) >= 700000
+order by total_sales asc;
